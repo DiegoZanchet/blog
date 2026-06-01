@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSphere | Plataforma de Programação</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 0. Overlay de Login Obrigatório -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-card">
+            <div class="logo">
+                <a href="#">Code<span>Sphere</span></a>
+            </div>
+            <h2>Bem-vindo de volta!</h2>
+            <p>Conecte-se com sua conta para acessar artigos, tutoriais e conteúdos exclusivos de IA.</p>
+            <form class="login-form" onsubmit="return false;">
+                <div class="input-group">
+                    <label>E-mail</label>
+                    <input type="email" placeholder="seu@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Senha</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="button" class="btn btn-primary ripple" onclick="document.getElementById('login-overlay').style.display='none';">Conectar Conta</button>
+                <div class="login-footer">
+                    <a href="#">Esqueceu a senha?</a>
+                    <span>Não tem conta? <a href="#">Criar conta</a></span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 1. Header Fixo -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="#">Code<span>Sphere</span></a>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="nav-item"><a href="#" class="nav-link active">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">Artigos <span class="arrow"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#artigos">Desenvolvimento Web</a></li>
+                            <li><a href="#artigos">Mobile Apps</a></li>
+                            <li><a href="#artigos">Cyber Security</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">Tutoriais <span class="arrow"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">HTML & CSS</a></li>
+                            <li><a href="#">JavaScript Moderno</a></li>
+                            <li><a href="#">React & Next.js</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">IA <span class="arrow"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Machine Learning</a></li>
+                            <li><a href="#">Prompt Engineering</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="#" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="user-profile">
+                <div class="user-avatar"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section class="hero">
+            <div class="hero-glow"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="badge">🚀 Blog para Desenvolvedores</span>
+                    <h1>Aprenda <span>Programação</span> de forma Profissional</h1>
+                    <p>Conteúdos exclusivos e aprofundados para quem quer dominar o código.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Artigos em Destaque com Conteúdo Real -->
+        <section id="artigos" class="featured-posts">
+            <div class="container">
+                <h2 class="section-title">Artigos em Destaque</h2>
+                <div class="featured-flex">
+                    <!-- Artigo 1 -->
+                    <article class="card-premium">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?auto=format&fit=crop&w=800&q=80')"></div>
+                        <div class="card-content">
+                            <span class="card-tag tag-js">JavaScript</span>
+                            <h3>Dominando JavaScript Moderno</h3>
+                            <div class="article-preview">
+                                <p>O JavaScript evoluiu drasticamente. Neste artigo, exploramos as novas funcionalidades do ES2024, incluindo Top-level Await, novas APIs de Regex e como o ecossistema está se movendo para um desenvolvimento mais focado em performance e tipagem com TypeScript.</p>
+                                <div class="full-text" id="art1">
+                                    <hr>
+                                    <h4>O Poder das Novas APIs</h4>
+                                    <p>As novas APIs do JavaScript permitem manipulações de dados muito mais rápidas sem a necessidade de bibliotecas externas. O uso de Map e Set se tornou padrão para grandes volumes de dados...</p>
+                                </div>
+                            </div>
+                            <button class="btn-card ripple" onclick="toggleArticle('art1', this)">Ler Artigo</button>
+                        </div>
+                    </article>
+
+                    <!-- Artigo 2 -->
+                    <article class="card-premium">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=80')"></div>
+                        <div class="card-content">
+                            <span class="card-tag tag-react">React</span>
+                            <h3>React do Zero ao Profissional</h3>
+                            <div class="article-preview">
+                                <p>Aprenda a construir aplicações escaláveis utilizando React 18+. Discutimos o uso de Server Components, o novo hook useTransition e como otimizar o carregamento da sua aplicação utilizando Suspense e streaming de dados direto do servidor.</p>
+                                <div class="full-text" id="art2">
+                                    <hr>
+                                    <h4>Componentes de Servidor</h4>
+                                    <p>Os React Server Components mudam a forma como pensamos em performance. Ao mover o processamento para o servidor, reduzimos drasticamente o bundle enviado ao cliente...</p>
+                                </div>
+                            </div>
+                            <button class="btn-card ripple" onclick="toggleArticle('art2', this)">Ler Artigo</button>
+                        </div>
+                    </article>
+
+                    <!-- Artigo 3 -->
+                    <article class="card-premium">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80')"></div>
+                        <div class="card-content">
+                            <span class="card-tag tag-ai">IA</span>
+                            <h3>Introdução à Inteligência Artificial</h3>
+                            <div class="article-preview">
+                                <p>A IA não é mais o futuro, é o presente. Veja como integrar modelos de linguagem como GPT-4 em suas aplicações web para criar chatbots inteligentes, geradores de conteúdo e sistemas de recomendação personalizados para seus usuários.</p>
+                                <div class="full-text" id="art3">
+                                    <hr>
+                                    <h4>Integrando com APIs</h4>
+                                    <p>Utilizar a API da OpenAI ou modelos open-source via Hugging Face permite que qualquer desenvolvedor adicione camadas de inteligência em seus projetos sem ser um especialista em ML...</p>
+                                </div>
+                            </div>
+                            <button class="btn-card ripple" onclick="toggleArticle('art3', this)">Ler Artigo</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 CodeSphere. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleArticle(id, btn) {
+            const art = document.getElementById(id);
+            if (art.style.display === 'block') {
+                art.style.display = 'none';
+                btn.innerText = 'Ler Artigo';
+            } else {
+                art.style.display = 'block';
+                btn.innerText = 'Fechar Artigo';
+            }
+        }
+    </script>
+</body>
+</html>
